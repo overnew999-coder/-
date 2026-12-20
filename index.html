@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านลูกปัดแฮนด์เมด (Beads Shop)</title>
+    <style>
+        /* ตั้งค่าสีและฟอนต์พื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #fdf6f9; /* สีชมพูอ่อนพาสเทล */
+            color: #4a4a4a;
+        }
+
+        /* 1. แถบเมนูด้านบน (Navbar) */
+        header {
+            background-color: #ff85a2;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        nav button {
+            background: white;
+            color: #ff85a2;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        nav button:hover {
+            background: #ffe0e9;
+        }
+
+        /* จัดการการสลับหน้า (ซ่อน/แสดง) */
+        .page {
+            display: none;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+            animation: fadeIn 0.3s;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 2. แบนเนอร์ตรงกลาง (รูปสินค้าเด่น) */
+        .hero-banner {
+            width: 100%;
+            height: 350px;
+            background-color: #ffd1dc;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-text {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 15px 25px;
+            border-radius: 10px;
+        }
+
+        /* 3. ตารางช่องสินค้า (Product Grid) */
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #d64d72;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            cursor: pointer;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(255, 133, 162, 0.3);
+        }
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        .product-card h3 {
+            margin: 12px 10px 5px;
+            font-size: 18px;
+        }
+        .product-card .price {
+            color: #ff5c8a;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .btn-view {
+            margin-top: 10px;
+            background-color: #ff85a2;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        /* 4. หน้ารายละเอียดสินค้า (หน้าที่ 2) */
+        .detail-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .detail-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        .detail-image img {
+            width: 100%;
+            border-radius: 10px;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        .detail-info {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .detail-info h2 {
+            color: #d64d72;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .detail-price {
+            font-size: 24px;
+            color: #ff5c8a;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .specs-box {
+            background: #fdf6f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .btn-buy {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .btn-buy:hover {
+            background-color: #218838;
+        }
+        .btn-back {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* 5. หน้าติดต่อเรา (Contact Page) */
+        .contact-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 600px;
+            margin: 40px auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .contact-box img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #ff85a2;
+        }
+        .contact-links {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .contact-links a {
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+        .line-btn { background-color: #00B900; }
+        .ig-btn { background-color: #E1306C; }
+        .fb-btn { background-color: #1877F2; }
+
+    </style>
+</head>
+<body>
+
+    <!-- แถบเมนูด้านบน -->
+    <header>
+        <div class="logo" onclick="showPage('home-page')">🌸 ร้านลูกปัดน่ารัก</div>
+        <nav>
+            <button onclick="showPage('home-page')">หน้าแรก</button>
+            <button onclick="showPage('contact-page')">ติดต่อเรา / สั่งซื้อ</button>
+        </nav>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- หน้าแรก (Home Page) -->
+    <!-- ========================================== -->
+    <div id="home-page" class="page active">
+        
+        <!-- ช่องตรงกลางเป็นรูปสินค้าเด่น (Banner) -->
+        <div class="hero-banner">
+            <!-- 🔴 จุดใส่รูปที่ 1: รูปแบนเนอร์ใหญ่ตรงกลาง เปลี่ยนลิงก์ใน src="..." -->
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=80" alt="แบนเนอร์ร้านลูกปัด">
+            <div class="hero-text">
+                <h2>สร้อยข้อมือ & แหวนลูกปัดแฮนด์เมด</h2>
+                <p>งานทำมือทุกชิ้น ออกแบบสีได้ตามใจชอบ ✨</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">✨ สินค้าทั้งหมดของเรา ✨</h2>
+        
+        <!-- ช่องรายการสินค้า (จะถูกสร้างอัตโนมัติจากข้อมูลด้านล่าง) -->
+        <div class="product-grid" id="product-list"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- หน้าที่ 2: หน้ารายละเอียดสินค้า (Product Detail) -->
+    <!-- ========================================== -->
+    <div id="detail-page" class="page">
+        <div class="detail-container">
+            <div class="detail-image">
+                <img id="detail-img" src="" alt="รูปสินค้า">
+            </div>
+            <div class="detail-info">
+                <div>
+                    <h2 id="detail-name">ชื่อสินค้า</h2>
+                    <div class="detail-price" id="detail-price">ราคา 0 บาท</div>
+                    
+                    <div class="specs-box">
+                        <p><strong>📦 จำนวนสินค้าคงเหลือ:</strong> <span id="detail-stock">0</span> ชิ้น</p>
+                        <p><strong>📏 ขนาด (กว้าง x ยาว x สูง):</strong> <span id="detail-size">-</span></p>
+                        <p><strong>📝 รายละเอียด:</strong> <span id="detail-desc">-</span></p>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- กดปุ่มนี้จะเด้งไปหน้าติดต่อซื้อขาย -->
+                    <button class="btn-buy" onclick="showPage('contact-page')">🛒 สนใจสั่งซื้อ / ติดต่อแม่ค้า</button>
+                    <button class="btn-back" onclick="showPage('home-page')">⬅ กลับไปหน้าเลือกสินค้า</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- หน้าติดต่อเรา (Contact Page) -->
+    <!-- ========================================== -->
+    <div id="contact-page" class="page">
+        <div class="contact-box">
+            <!-- 🔴 จุดใส่รูปที่ 2: รูปโปรไฟล์แม่ค้า/โลโก้ร้าน เปลี่ยนลิงก์ใน src="..." -->
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" alt="รูปเจ้าของร้าน">
+            
+            <h2>ติดต่อสั่งซื้อสินค้า</h2>
+            <p style="margin-top: 10px; color: #666;">แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลยค่ะ!</p>
+            <p style="margin-top: 5px;"><strong>โทร:</strong> 089-123-4567 (คุณเอ)</p>
+
+            <div class="contact-links">
+                <!-- 🔴 แก้ไขลิงก์ช่องทางติดต่อของตัวเองตรง href="..." -->
+                <a href="https://line.me" target="_blank" class="line-btn">💬 แอดไลน์สั่งซื้อ (ID: @beadshop)</a>
+                <a href="https://instagram.com" target="_blank" class="ig-btn">📸 ทักแชท Instagram</a>
+                <a href="https://facebook.com" target="_blank" class="fb-btn">📘 ทักแชท Facebook Page</a>
+            </div>
+            
+            <button class="btn-back" style="margin-top: 20px;" onclick="showPage('home-page')">⬅ กลับหน้าหลัก</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ส่วนจัดการข้อมูลสินค้า (JavaScript) -->
+    <!-- ========================================== -->
+    <script>
+        // 🔴 จุดใส่รูปที่ 3: ข้อมูลสินค้าแต่ละชิ้น (เพิ่ม/ลบ/แก้ไข ตรงนี้ได้เลย)
+        const products = [
+            {
+                id: 1,
+                name: "สร้อยข้อมือลูกปัดดอกเดซี่",
+                price: "89 บาท",
+                stock: 15, // จำนวนสินค้าที่มีอยู่
+                size: "กว้าง 0.5 ซม. x ยาว 16 ซม. x สูง 0.5 ซม.", // ขนาด กว้าง ยาว สูง
+                desc: "ร้อยด้วยเอ็นยืดอย่างดี ลูกปัดสีพาสเทลสดใส ใส่แล้วขับผิว",
+                // เปลี่ยนลิงก์รูปสินค้าชิ้นที่ 1 ตรงนี้ 👇
+                image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                name: "แหวนลูกปัดเชอร์รี่น่ารัก",
+                price: "35 บาท",
+                stock: 30,
+                size: "กว้าง 0.3 ซม. x ยาว 5.5 ซม. (รอบวง) x สูง 0.4 ซม.",
+                desc: "แหวนลูกปัดเม็ดทราย จี้รูปเชอร์รี่ สั่งทำตามขนาดนิ้วได้",
+                // เปลี่ยนลิงก์รูปสินค้าชิ้นที่ 2 ตรงนี้ 👇
+                image: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                name: "สายคล้องแมสก์ลูกปัดมุก",
+                price: "120 บาท",
+                stock: 8,
+                size: "กว้าง 0.8 ซม. x ยาว 60 ซม. x สูง 0.8 ซม.",
+                desc: "ลูกปัดมุกสลับเม็ดทอง ตะขอแข็งแรง ไม่ลอกไม่ดำ",
+                // เปลี่ยนลิงก์รูปสินค้าชิ้นที่ 3 ตรงนี้ 👇
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                name: "สร้อยคอลูกปัดวินเทจ",
+                price: "159 บาท",
+                stock: 5,
+                size: "กว้าง 0.6 ซม. x ยาว 40 ซม. x สูง 0.6 ซม.",
+                desc: "สไตล์ Y2K มีโซ่ปรับระดับความยาวด้านหลัง 5 ซม.",
+                // เปลี่ยนลิงก์รูปสินค้าชิ้นที่ 4 ตรงนี้ 👇
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        // ฟังก์ชันสร้างการ์ดสินค้าในหน้าแรก
+        const productList = document.getElementById('product-list');
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <div class="price">${product.price}</div>
+                <button class="btn-view" onclick="openProductDetail(${product.id})">ดูรายละเอียด</button>
+            `;
+            // กดที่การ์ดตรงไหนก็ได้เพื่อดูรายละเอียด
+            card.onclick = () => openProductDetail(product.id);
+            productList.appendChild(card);
+        });
+
+        // ฟังก์ชันเปิดหน้าที่ 2 (หน้ารายละเอียดสินค้า)
+        function openProductDetail(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                document.getElementById('detail-img').src = product.image;
+                document.getElementById('detail-name').innerText = product.name;
+                document.getElementById('detail-price').innerText = "ราคา " + product.price;
+                document.getElementById('detail-stock').innerText = product.stock;
+                document.getElementById('detail-size').innerText = product.size;
+                document.getElementById('detail-desc').innerText = product.desc;
+                
+                showPage('detail-page');
+            }
+        }
+
+        // ฟังก์ชันสลับหน้าเว็บ (หน้าแรก / หน้ารายละเอียด / หน้าติดต่อ)
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0); // เลื่อนขึ้นบนสุดเสมอเมื่อเปลี่ยนหน้า
+        }
+    </script>
+</body>
+</html>
