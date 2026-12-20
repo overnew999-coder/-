@@ -5,17 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ร้านลูกปัดแฮนด์เมด (Beads Shop)</title>
     <style>
-        /* โทนสีหลัก: เขียวหม่น/เขียวเข้ม + น้ำตาลอบอุ่น + ดำถ่าน บนพื้นครีม */
+        /* โทนสีหลัก: เขียว + น้ำตาล + ดำ (ไม่มีพื้นขาว) */
         :root {
-            --bg-cream: #f2efe9;       /* พื้นหลังครีมอบอุ่น สบายตา */
-            --surface: #faf8f5;        /* สีพื้นการ์ดสินค้า */
-            --ink: #1e1d1b;            /* สีดำถ่าน สำหรับตัวอักษรหลัก */
-            --muted: #5c5349;          /* สีน้ำตาลเทา สำหรับคำอธิบาย */
-            --green-olive: #566852;    /* สีเขียวมะกอก ปุ่มดูรายละเอียด */
-            --green-deep: #364534;     /* สีเขียวเข้ม แถบเมนูบนและหัวข้อ */
-            --brown-warm: #856246;     /* สีน้ำตาลไม้ ราคาและเส้นเน้น */
-            --brown-soft: #dcd2c4;     /* สีน้ำตาลอ่อน ปุ่มย้อนกลับและพื้นรูป */
-            --border: #dfd6c9;         /* สีเส้นขอบบางๆ */
+            --bg-main: #2e2721;        /* พื้นหลังหลัก: น้ำตาลเข้มอบอุ่น */
+            --surface-card: #3b322b;   /* พื้นการ์ดสินค้า: น้ำตาลกลาง */
+            --surface-dark: #1b1a18;   /* สีดำถ่าน: กล่องข้อความและปุ่มภาษา */
+            --green-deep: #263325;     /* สีเขียวเข้ม: แถบเมนูบนและปุ่มสั่งซื้อ */
+            --green-olive: #546950;    /* สีเขียวมะกอก: ปุ่มดูรายละเอียด */
+            --brown-warm: #a37b56;     /* สีน้ำตาลไม้: ราคาสินค้าและเส้นเน้น */
+            --brown-muted: #52463c;    /* สีน้ำตาลหม่น: ปุ่มย้อนกลับ */
+            --text-main: #e6dfd5;      /* ตัวอักษรหลัก: สีเบจหม่น (ไม่ขาวจ้า) */
+            --text-soft: #bfb4a6;      /* ตัวอักษรรอง: สีน้ำตาลทรายอ่อน */
+            --border-color: #4f443a;   /* สีเส้นขอบบางๆ */
         }
 
         * {
@@ -26,21 +27,21 @@
         }
 
         body {
-            background-color: var(--bg-cream);
-            color: var(--ink);
+            background-color: var(--bg-main);
+            color: var(--text-main);
             line-height: 1.5;
         }
 
         /* 1. แถบเมนูด้านบน */
         header {
             background-color: var(--green-deep);
-            color: var(--surface);
+            color: var(--text-main);
             padding: 12px 20px;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 2px 10px rgba(30, 29, 27, 0.14);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
         }
 
         .header-inner {
@@ -57,7 +58,7 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            letter-spacing: 0.2px;
+            color: var(--text-main);
         }
 
         .nav-group {
@@ -74,9 +75,9 @@
         }
 
         nav button {
-            background: rgba(250, 248, 245, 0.14);
-            color: var(--surface);
-            border: 1px solid rgba(250, 248, 245, 0.28);
+            background: var(--surface-dark);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
             padding: 7px 13px;
             border-radius: 999px;
             font-size: 13px;
@@ -90,13 +91,13 @@
         nav button.active-nav {
             background: var(--brown-warm);
             border-color: var(--brown-warm);
-            color: var(--surface);
+            color: #1b1a18;
         }
 
         .lang-selector {
-            background-color: var(--ink);
-            color: var(--surface);
-            border: 1px solid rgba(250, 248, 245, 0.3);
+            background-color: var(--surface-dark);
+            color: var(--text-main);
+            border: 1px solid var(--brown-warm);
             padding: 7px 10px;
             border-radius: 999px;
             font-size: 13px;
@@ -107,8 +108,8 @@
         }
 
         .lang-selector option {
-            background: var(--surface);
-            color: var(--ink);
+            background: var(--surface-dark);
+            color: var(--text-main);
         }
 
         /* การสลับหน้า */
@@ -133,13 +134,13 @@
         .hero-banner {
             width: 100%;
             height: 340px;
-            background-color: var(--brown-soft);
+            background-color: var(--surface-dark);
             border-radius: 18px;
             overflow: hidden;
             position: relative;
             margin-bottom: 24px;
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 24px rgba(30, 29, 27, 0.08);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
         }
 
         .hero-banner img {
@@ -147,13 +148,14 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            opacity: 0.9;
         }
 
         .hero-banner::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(30, 29, 27, 0.78) 0%, rgba(30, 29, 27, 0.14) 62%, transparent 100%);
+            background: linear-gradient(to top, rgba(27, 26, 24, 0.88) 0%, rgba(27, 26, 24, 0.2) 60%, transparent 100%);
             pointer-events: none;
         }
 
@@ -164,12 +166,13 @@
             bottom: 18px;
             z-index: 2;
             max-width: 560px;
-            background: rgba(30, 29, 27, 0.84);
+            background: rgba(27, 26, 24, 0.88);
             backdrop-filter: blur(6px);
-            color: var(--surface);
+            color: var(--text-main);
             padding: 14px 18px;
             border-radius: 14px;
-            border-left: 4px solid var(--brown-warm);
+            border-left: 4px solid var(--green-olive);
+            border-top: 1px solid var(--border-color);
         }
 
         .hero-text h2 {
@@ -180,16 +183,17 @@
 
         .hero-text p {
             font-size: 13.5px;
-            color: var(--brown-soft);
+            color: var(--text-soft);
         }
 
         /* 3. ตารางสินค้า */
         .section-title {
             text-align: center;
             margin-bottom: 18px;
-            color: var(--green-deep);
+            color: var(--text-main);
             font-size: 21px;
             font-weight: 700;
+            letter-spacing: 0.3px;
         }
 
         .product-grid {
@@ -199,12 +203,12 @@
         }
 
         .product-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 14px rgba(30, 29, 27, 0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+            transition: transform 0.2s ease, border-color 0.2s ease;
             cursor: pointer;
             display: flex;
             flex-direction: column;
@@ -213,14 +217,14 @@
 
         .product-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 22px rgba(54, 69, 52, 0.14);
+            border-color: var(--brown-warm);
         }
 
         .product-card img {
             width: 100%;
             aspect-ratio: 1 / 1;
             object-fit: cover;
-            background-color: var(--brown-soft);
+            background-color: var(--surface-dark);
             display: block;
         }
 
@@ -235,7 +239,7 @@
 
         .product-card h3 {
             font-size: 15.5px;
-            color: var(--ink);
+            color: var(--text-main);
             font-weight: 700;
         }
 
@@ -247,8 +251,8 @@
 
         .btn-view {
             background-color: var(--green-olive);
-            color: var(--surface);
-            border: none;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             padding: 8px 14px;
             border-radius: 999px;
             font-size: 13px;
@@ -264,14 +268,14 @@
 
         /* 4. หน้ารายละเอียดสินค้า */
         .detail-container {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
             border-radius: 18px;
             padding: 24px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 24px;
-            box-shadow: 0 8px 24px rgba(30, 29, 27, 0.06);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
         }
 
         .detail-image img {
@@ -280,7 +284,8 @@
             border-radius: 14px;
             object-fit: cover;
             display: block;
-            background-color: var(--brown-soft);
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-color);
         }
 
         .detail-info {
@@ -291,7 +296,7 @@
         }
 
         .detail-info h2 {
-            color: var(--green-deep);
+            color: var(--text-main);
             font-size: 24px;
             margin-bottom: 6px;
         }
@@ -304,18 +309,23 @@
         }
 
         .specs-box {
-            background: var(--bg-cream);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--brown-warm);
+            background: var(--surface-dark);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--green-olive);
             padding: 15px;
             border-radius: 12px;
             line-height: 1.85;
             font-size: 14.5px;
+            color: var(--text-soft);
+        }
+
+        .specs-box strong {
+            color: var(--text-main);
         }
 
         .btn-buy {
-            background-color: var(--green-deep);
-            color: var(--surface);
+            background-color: var(--green-olive);
+            color: var(--text-main);
             border: none;
             padding: 14px;
             font-size: 15.5px;
@@ -328,13 +338,13 @@
         }
 
         .btn-buy:hover {
-            background-color: var(--ink);
+            background-color: var(--green-deep);
         }
 
         .btn-back {
-            background-color: var(--brown-soft);
-            color: var(--ink);
-            border: none;
+            background-color: var(--brown-muted);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
             padding: 11px;
             font-size: 14px;
             font-weight: 600;
@@ -345,14 +355,14 @@
 
         /* 5. หน้าติดต่อเรา */
         .contact-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
             padding: 32px 24px;
             border-radius: 18px;
             text-align: center;
             max-width: 560px;
             margin: 16px auto;
-            box-shadow: 0 8px 24px rgba(30, 29, 27, 0.06);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
         }
 
         .contact-box img {
@@ -362,10 +372,11 @@
             object-fit: cover;
             margin-bottom: 14px;
             border: 3px solid var(--brown-warm);
+            background-color: var(--surface-dark);
         }
 
         .contact-box h2 {
-            color: var(--green-deep);
+            color: var(--text-main);
         }
 
         .contact-links {
@@ -379,14 +390,15 @@
             text-decoration: none;
             padding: 12px 14px;
             border-radius: 12px;
-            color: var(--surface);
+            color: var(--text-main);
             font-weight: 700;
             font-size: 14.5px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .line-btn { background-color: var(--green-olive); }
-        .ig-btn { background-color: var(--brown-warm); }
-        .fb-btn { background-color: var(--ink); }
+        .line-btn { background-color: var(--green-deep); }
+        .ig-btn { background-color: var(--brown-warm); color: #1b1a18 !important; }
+        .fb-btn { background-color: var(--surface-dark); }
 
         /* ปรับแต่งพิเศษสำหรับหน้าจอโทรศัพท์ */
         @media (max-width: 640px) {
@@ -569,7 +581,7 @@
             <!-- 🔴 จุดใส่รูปที่ 2: รูปโปรไฟล์แม่ค้า/โลโก้ร้าน -->
             <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" alt="รูปเจ้าของร้าน">
             <h2 id="txt-contact-title">ติดต่อสั่งซื้อสินค้า</h2>
-            <p id="txt-contact-sub" style="margin-top: 8px; color: var(--muted);">แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลย</p>
+            <p id="txt-contact-sub" style="margin-top: 8px; color: var(--text-soft);">แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลย</p>
             <p style="margin-top: 6px;"><strong id="txt-contact-tel">โทร:</strong> 089-123-4567 (คุณเอ)</p>
 
             <div class="contact-links">
