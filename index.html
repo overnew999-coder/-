@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ร้านลูกปัดแฮนด์เมด (Beads Shop)</title>
     <style>
-        /* โทนสีหลัก: เขียวมะกอกหม่น + น้ำตาลอบอุ่น + ดำถ่าน บนพื้นครีม */
+        /* โทนสีหลัก: เขียวหม่น/เขียวเข้ม + น้ำตาลอบอุ่น + ดำถ่าน บนพื้นครีม */
         :root {
-            --bg-cream: #f4f1ea;
-            --surface: #fbf9f5;
-            --ink: #22211f;
-            --muted: #665e55;
-            --green-olive: #5f6f5b;
-            --green-deep: #3f4d3d;
-            --brown-warm: #8c6d53;
-            --brown-soft: #dfd5c7;
-            --border: #e3dbd0;
+            --bg-cream: #f2efe9;       /* พื้นหลังครีมอบอุ่น สบายตา */
+            --surface: #faf8f5;        /* สีพื้นการ์ดสินค้า */
+            --ink: #1e1d1b;            /* สีดำถ่าน สำหรับตัวอักษรหลัก */
+            --muted: #5c5349;          /* สีน้ำตาลเทา สำหรับคำอธิบาย */
+            --green-olive: #566852;    /* สีเขียวมะกอก ปุ่มดูรายละเอียด */
+            --green-deep: #364534;     /* สีเขียวเข้ม แถบเมนูบนและหัวข้อ */
+            --brown-warm: #856246;     /* สีน้ำตาลไม้ ราคาและเส้นเน้น */
+            --brown-soft: #dcd2c4;     /* สีน้ำตาลอ่อน ปุ่มย้อนกลับและพื้นรูป */
+            --border: #dfd6c9;         /* สีเส้นขอบบางๆ */
         }
 
         * {
@@ -31,7 +31,7 @@
             line-height: 1.5;
         }
 
-        /* 1. แถบเมนูด้านบน (จัดให้เป็นระเบียบทั้งจอใหญ่และมือถือ) */
+        /* 1. แถบเมนูด้านบน */
         header {
             background-color: var(--green-deep);
             color: var(--surface);
@@ -39,8 +39,8 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 2px 10px rgba(34, 33, 31, 0.12);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 2px 10px rgba(30, 29, 27, 0.14);
         }
 
         .header-inner {
@@ -74,9 +74,9 @@
         }
 
         nav button {
-            background: rgba(251, 249, 245, 0.14);
+            background: rgba(250, 248, 245, 0.14);
             color: var(--surface);
-            border: 1px solid rgba(251, 249, 245, 0.28);
+            border: 1px solid rgba(250, 248, 245, 0.28);
             padding: 7px 13px;
             border-radius: 999px;
             font-size: 13px;
@@ -90,13 +90,13 @@
         nav button.active-nav {
             background: var(--brown-warm);
             border-color: var(--brown-warm);
-            color: #fff;
+            color: var(--surface);
         }
 
         .lang-selector {
             background-color: var(--ink);
             color: var(--surface);
-            border: 1px solid rgba(251, 249, 245, 0.3);
+            border: 1px solid rgba(250, 248, 245, 0.3);
             padding: 7px 10px;
             border-radius: 999px;
             font-size: 13px;
@@ -104,6 +104,11 @@
             cursor: pointer;
             outline: none;
             white-space: nowrap;
+        }
+
+        .lang-selector option {
+            background: var(--surface);
+            color: var(--ink);
         }
 
         /* การสลับหน้า */
@@ -134,7 +139,7 @@
             position: relative;
             margin-bottom: 24px;
             border: 1px solid var(--border);
-            box-shadow: 0 8px 24px rgba(34, 33, 31, 0.08);
+            box-shadow: 0 8px 24px rgba(30, 29, 27, 0.08);
         }
 
         .hero-banner img {
@@ -148,7 +153,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(24, 23, 21, 0.78) 0%, rgba(24, 23, 21, 0.15) 60%, transparent 100%);
+            background: linear-gradient(to top, rgba(30, 29, 27, 0.78) 0%, rgba(30, 29, 27, 0.14) 62%, transparent 100%);
             pointer-events: none;
         }
 
@@ -159,7 +164,7 @@
             bottom: 18px;
             z-index: 2;
             max-width: 560px;
-            background: rgba(34, 33, 31, 0.78);
+            background: rgba(30, 29, 27, 0.84);
             backdrop-filter: blur(6px);
             color: var(--surface);
             padding: 14px 18px;
@@ -175,7 +180,7 @@
 
         .hero-text p {
             font-size: 13.5px;
-            color: #e9e2d8;
+            color: var(--brown-soft);
         }
 
         /* 3. ตารางสินค้า */
@@ -198,7 +203,7 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 14px rgba(34, 33, 31, 0.05);
+            box-shadow: 0 4px 14px rgba(30, 29, 27, 0.05);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             cursor: pointer;
             display: flex;
@@ -208,7 +213,7 @@
 
         .product-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 22px rgba(63, 77, 61, 0.14);
+            box-shadow: 0 10px 22px rgba(54, 69, 52, 0.14);
         }
 
         .product-card img {
@@ -266,7 +271,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 24px;
-            box-shadow: 0 8px 24px rgba(34, 33, 31, 0.06);
+            box-shadow: 0 8px 24px rgba(30, 29, 27, 0.06);
         }
 
         .detail-image img {
@@ -301,6 +306,7 @@
         .specs-box {
             background: var(--bg-cream);
             border: 1px solid var(--border);
+            border-left: 4px solid var(--brown-warm);
             padding: 15px;
             border-radius: 12px;
             line-height: 1.85;
@@ -346,7 +352,7 @@
             text-align: center;
             max-width: 560px;
             margin: 16px auto;
-            box-shadow: 0 8px 24px rgba(34, 33, 31, 0.06);
+            box-shadow: 0 8px 24px rgba(30, 29, 27, 0.06);
         }
 
         .contact-box img {
@@ -355,7 +361,7 @@
             border-radius: 50%;
             object-fit: cover;
             margin-bottom: 14px;
-            border: 3px solid var(--green-olive);
+            border: 3px solid var(--brown-warm);
         }
 
         .contact-box h2 {
@@ -378,9 +384,9 @@
             font-size: 14.5px;
         }
 
-        .line-btn { background-color: #4f6d52; }
-        .ig-btn { background-color: #8c6d53; }
-        .fb-btn { background-color: #2b2927; }
+        .line-btn { background-color: var(--green-olive); }
+        .ig-btn { background-color: var(--brown-warm); }
+        .fb-btn { background-color: var(--ink); }
 
         /* ปรับแต่งพิเศษสำหรับหน้าจอโทรศัพท์ */
         @media (max-width: 640px) {
@@ -451,7 +457,6 @@
                 margin-bottom: 14px;
             }
 
-            /* มือถือแสดง 2 คอลัมน์กำลังดี ไม่ยืดยาว */
             .product-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 10px;
