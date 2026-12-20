@@ -12,6 +12,7 @@
             --surface-dark: #1b1a18;   /* สีดำถ่าน: กล่องข้อความและปุ่มภาษา */
             --green-deep: #263325;     /* สีเขียวเข้ม: แถบเมนูบนและปุ่มสั่งซื้อ */
             --green-olive: #546950;    /* สีเขียวมะกอก: ปุ่มดูรายละเอียด */
+            --green-meadow: #3d523a;   /* สีเขียวทุ่งหญ้าด้านล่าง */
             --brown-warm: #a37b56;     /* สีน้ำตาลไม้: ราคาสินค้าและเส้นเน้น */
             --brown-muted: #52463c;    /* สีน้ำตาลหม่น: ปุ่มย้อนกลับ */
             --text-main: #e6dfd5;      /* ตัวอักษรหลัก: สีเบจหม่น (ไม่ขาวจ้า) */
@@ -30,6 +31,9 @@
             background-color: var(--bg-main);
             color: var(--text-main);
             line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         /* 1. แถบเมนูด้านบน */
@@ -112,11 +116,16 @@
             color: var(--text-main);
         }
 
+        /* พื้นที่เนื้อหาหลัก */
+        main {
+            flex: 1;
+        }
+
         /* การสลับหน้า */
         .page {
             display: none;
             max-width: 1100px;
-            margin: 18px auto 36px;
+            margin: 18px auto 24px;
             padding: 0 16px;
             animation: fadeIn 0.25s ease;
         }
@@ -400,6 +409,34 @@
         .ig-btn { background-color: var(--brown-warm); color: #1b1a18 !important; }
         .fb-btn { background-color: var(--surface-dark); }
 
+        /* 6. พื้นที่สีเขียวด้านล่าง (สวนดอกไม้ใบหญ้า) */
+        .garden-footer {
+            margin-top: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .garden-art {
+            width: 100%;
+            height: 92px;
+            display: block;
+        }
+
+        .garden-ground {
+            background: linear-gradient(180deg, #2d3e2b 0%, #223020 65%, #192418 100%);
+            padding: 12px 16px 22px;
+            text-align: center;
+            color: var(--text-soft);
+            font-size: 13px;
+            border-top: 1px solid rgba(163, 123, 86, 0.25);
+        }
+
+        .garden-ground .garden-note {
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
         /* ปรับแต่งพิเศษสำหรับหน้าจอโทรศัพท์ */
         @media (max-width: 640px) {
             header {
@@ -438,7 +475,7 @@
             }
 
             .page {
-                margin: 12px auto 28px;
+                margin: 12px auto 16px;
                 padding: 0 12px;
             }
 
@@ -509,6 +546,15 @@
             .detail-price {
                 font-size: 17.5px;
             }
+
+            .garden-art {
+                height: 68px;
+            }
+
+            .garden-ground {
+                font-size: 12px;
+                padding: 10px 12px 18px;
+            }
         }
     </style>
 </head>
@@ -534,66 +580,148 @@
         </div>
     </header>
 
-    <!-- หน้าแรก -->
-    <div id="home-page" class="page active">
-        <div class="hero-banner">
-            <!-- 🔴 จุดใส่รูปที่ 1: แบนเนอร์ใหญ่ตรงกลาง -->
-            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=80" alt="แบนเนอร์ร้านลูกปัด">
-            <div class="hero-text">
-                <h2 id="txt-hero-title">สร้อยข้อมือ & แหวนลูกปัดแฮนด์เมด</h2>
-                <p id="txt-hero-sub">งานทำมือทุกชิ้น โทนอบอุ่น เลือกสีได้ตามใจชอบ</p>
+    <main>
+        <!-- หน้าแรก -->
+        <div id="home-page" class="page active">
+            <div class="hero-banner">
+                <!-- 🔴 จุดใส่รูปที่ 1: แบนเนอร์ใหญ่ตรงกลาง -->
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=80" alt="แบนเนอร์ร้านลูกปัด">
+                <div class="hero-text">
+                    <h2 id="txt-hero-title">สร้อยข้อมือ & แหวนลูกปัดแฮนด์เมด</h2>
+                    <p id="txt-hero-sub">งานทำมือทุกชิ้น โทนอบอุ่น เลือกสีได้ตามใจชอบ</p>
+                </div>
             </div>
+
+            <h2 class="section-title" id="txt-section-title">สินค้าทั้งหมดของเรา</h2>
+            <div class="product-grid" id="product-list"></div>
         </div>
 
-        <h2 class="section-title" id="txt-section-title">สินค้าทั้งหมดของเรา</h2>
-        <div class="product-grid" id="product-list"></div>
-    </div>
+        <!-- หน้าที่ 2: รายละเอียดสินค้า -->
+        <div id="detail-page" class="page">
+            <div class="detail-container">
+                <div class="detail-image">
+                    <img id="detail-img" src="" alt="รูปสินค้า">
+                </div>
+                <div class="detail-info">
+                    <div>
+                        <h2 id="detail-name">ชื่อสินค้า</h2>
+                        <div class="detail-price" id="detail-price">ราคา 0 บาท</div>
 
-    <!-- หน้าที่ 2: รายละเอียดสินค้า -->
-    <div id="detail-page" class="page">
-        <div class="detail-container">
-            <div class="detail-image">
-                <img id="detail-img" src="" alt="รูปสินค้า">
-            </div>
-            <div class="detail-info">
-                <div>
-                    <h2 id="detail-name">ชื่อสินค้า</h2>
-                    <div class="detail-price" id="detail-price">ราคา 0 บาท</div>
+                        <div class="specs-box">
+                            <p><strong id="txt-label-stock">จำนวนสินค้าคงเหลือ:</strong> <span id="detail-stock">0</span> <span id="txt-unit-piece">ชิ้น</span></p>
+                            <p><strong id="txt-label-size">ขนาด (กว้าง x ยาว x สูง):</strong> <span id="detail-size">-</span></p>
+                            <p><strong id="txt-label-desc">รายละเอียด:</strong> <span id="detail-desc">-</span></p>
+                        </div>
+                    </div>
 
-                    <div class="specs-box">
-                        <p><strong id="txt-label-stock">จำนวนสินค้าคงเหลือ:</strong> <span id="detail-stock">0</span> <span id="txt-unit-piece">ชิ้น</span></p>
-                        <p><strong id="txt-label-size">ขนาด (กว้าง x ยาว x สูง):</strong> <span id="detail-size">-</span></p>
-                        <p><strong id="txt-label-desc">รายละเอียด:</strong> <span id="detail-desc">-</span></p>
+                    <div>
+                        <button class="btn-buy" id="txt-btn-buy" onclick="showPage('contact-page')">สนใจสั่งซื้อ / ติดต่อแม่ค้า</button>
+                        <button class="btn-back" id="txt-btn-back1" onclick="showPage('home-page')">กลับไปหน้าเลือกสินค้า</button>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <div>
-                    <button class="btn-buy" id="txt-btn-buy" onclick="showPage('contact-page')">สนใจสั่งซื้อ / ติดต่อแม่ค้า</button>
-                    <button class="btn-back" id="txt-btn-back1" onclick="showPage('home-page')">กลับไปหน้าเลือกสินค้า</button>
+        <!-- หน้าติดต่อเรา -->
+        <div id="contact-page" class="page">
+            <div class="contact-box">
+                <!-- 🔴 จุดใส่รูปที่ 2: รูปโปรไฟล์แม่ค้า/โลโก้ร้าน -->
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" alt="รูปเจ้าของร้าน">
+                <h2 id="txt-contact-title">ติดต่อสั่งซื้อสินค้า</h2>
+                <p id="txt-contact-sub" style="margin-top: 8px; color: var(--text-soft);">แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลย</p>
+                <p style="margin-top: 6px;"><strong id="txt-contact-tel">โทร:</strong> 089-123-4567 (คุณเอ)</p>
+
+                <div class="contact-links">
+                    <!-- 🔴 แก้ไขลิงก์ช่องทางติดต่อของตัวเองตรง href="..." -->
+                    <a href="https://line.me" target="_blank" class="line-btn" id="txt-btn-line">แอดไลน์สั่งซื้อ (ID: @beadshop)</a>
+                    <a href="https://instagram.com" target="_blank" class="ig-btn" id="txt-btn-ig">ทักแชท Instagram</a>
+                    <a href="https://facebook.com" target="_blank" class="fb-btn" id="txt-btn-fb">ทักแชท Facebook Page</a>
                 </div>
+
+                <button class="btn-back" id="txt-btn-back2" style="margin-top: 18px;" onclick="showPage('home-page')">กลับหน้าหลัก</button>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- หน้าติดต่อเรา -->
-    <div id="contact-page" class="page">
-        <div class="contact-box">
-            <!-- 🔴 จุดใส่รูปที่ 2: รูปโปรไฟล์แม่ค้า/โลโก้ร้าน -->
-            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" alt="รูปเจ้าของร้าน">
-            <h2 id="txt-contact-title">ติดต่อสั่งซื้อสินค้า</h2>
-            <p id="txt-contact-sub" style="margin-top: 8px; color: var(--text-soft);">แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลย</p>
-            <p style="margin-top: 6px;"><strong id="txt-contact-tel">โทร:</strong> 089-123-4567 (คุณเอ)</p>
+    <!-- พื้นที่สวนสีเขียว ดอกไม้ ใบหญ้า ด้านล่างสุด -->
+    <footer class="garden-footer">
+        <svg class="garden-art" viewBox="0 0 1200 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- เนินหญ้าชั้นหลัง -->
+            <path d="M0,78 Q220,42 480,68 T960,58 Q1090,48 1200,72 L1200,110 L0,110 Z" fill="#3f543c"/>
+            <!-- เนินหญ้าชั้นหน้า -->
+            <path d="M0,88 Q300,62 620,84 T1200,76 L1200,110 L0,110 Z" fill="#2d3e2b"/>
 
-            <div class="contact-links">
-                <!-- 🔴 แก้ไขลิงก์ช่องทางติดต่อของตัวเองตรง href="..." -->
-                <a href="https://line.me" target="_blank" class="line-btn" id="txt-btn-line">แอดไลน์สั่งซื้อ (ID: @beadshop)</a>
-                <a href="https://instagram.com" target="_blank" class="ig-btn" id="txt-btn-ig">ทักแชท Instagram</a>
-                <a href="https://facebook.com" target="_blank" class="fb-btn" id="txt-btn-fb">ทักแชท Facebook Page</a>
-            </div>
+            <!-- กอหญ้าและใบไม้ซ้าย -->
+            <g stroke="#657d5f" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M90,92 Q82,66 70,54"/>
+                <path d="M96,92 Q98,62 108,48"/>
+                <path d="M104,92 Q116,70 128,60"/>
+                <path d="M310,88 Q304,66 294,56"/>
+                <path d="M318,88 Q324,64 334,54"/>
+            </g>
+            <!-- ใบไม้โทนเขียวมะกอก -->
+            <ellipse cx="145" cy="76" rx="11" ry="5" transform="rotate(-28 145 76)" fill="#587053"/>
+            <ellipse cx="158" cy="80" rx="10" ry="4.5" transform="rotate(24 158 80)" fill="#6c8566"/>
+            <line x1="151" y1="92" x2="151" y2="73" stroke="#587053" stroke-width="2.5"/>
 
-            <button class="btn-back" id="txt-btn-back2" style="margin-top: 18px;" onclick="showPage('home-page')">กลับหน้าหลัก</button>
+            <!-- ดอกไม้เล็กที่ 1 (โทนน้ำตาลครีมอบอุ่น) -->
+            <g transform="translate(215, 62)">
+                <line x1="0" y1="6" x2="0" y2="30" stroke="#5c7356" stroke-width="2.5"/>
+                <circle cx="0" cy="-6" r="4.5" fill="#d9cbb8"/>
+                <circle cx="6" cy="-1" r="4.5" fill="#d9cbb8"/>
+                <circle cx="4" cy="6" r="4.5" fill="#d9cbb8"/>
+                <circle cx="-4" cy="6" r="4.5" fill="#d9cbb8"/>
+                <circle cx="-6" cy="-1" r="4.5" fill="#d9cbb8"/>
+                <circle cx="0" cy="0" r="3.8" fill="#b88958"/>
+            </g>
+
+            <!-- กอหญ้าตรงกลาง -->
+            <g stroke="#5e7658" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M540,92 Q532,66 520,54"/>
+                <path d="M548,92 Q550,60 560,46"/>
+                <path d="M556,92 Q568,68 580,58"/>
+                <path d="M770,90 Q762,68 752,58"/>
+                <path d="M778,90 Q785,66 795,56"/>
+            </g>
+
+            <!-- ดอกไม้เล็กที่ 2 -->
+            <g transform="translate(655, 66)">
+                <line x1="0" y1="6" x2="0" y2="28" stroke="#5c7356" stroke-width="2.5"/>
+                <circle cx="0" cy="-5.5" r="4" fill="#cbb394"/>
+                <circle cx="5.5" cy="-1" r="4" fill="#cbb394"/>
+                <circle cx="3.5" cy="5.5" r="4" fill="#cbb394"/>
+                <circle cx="-3.5" cy="5.5" r="4" fill="#cbb394"/>
+                <circle cx="-5.5" cy="-1" r="4" fill="#cbb394"/>
+                <circle cx="0" cy="0" r="3.5" fill="#e6dfd5"/>
+            </g>
+
+            <!-- ใบไม้และดอกไม้ฝั่งขวา -->
+            <ellipse cx="890" cy="74" rx="11" ry="5" transform="rotate(-25 890 74)" fill="#657d5f"/>
+            <ellipse cx="904" cy="78" rx="10" ry="4.5" transform="rotate(26 904 78)" fill="#52694d"/>
+            <line x1="897" y1="90" x2="897" y2="70" stroke="#52694d" stroke-width="2.5"/>
+
+            <g transform="translate(995, 60)">
+                <line x1="0" y1="6" x2="0" y2="30" stroke="#5c7356" stroke-width="2.5"/>
+                <circle cx="0" cy="-6" r="4.5" fill="#d9cbb8"/>
+                <circle cx="6" cy="-1" r="4.5" fill="#d9cbb8"/>
+                <circle cx="4" cy="6" r="4.5" fill="#d9cbb8"/>
+                <circle cx="-4" cy="6" r="4.5" fill="#d9cbb8"/>
+                <circle cx="-6" cy="-1" r="4.5" fill="#d9cbb8"/>
+                <circle cx="0" cy="0" r="3.8" fill="#a37b56"/>
+            </g>
+
+            <g stroke="#657d5f" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M1085,90 Q1078,66 1068,54"/>
+                <path d="M1093,90 Q1096,62 1106,48"/>
+                <path d="M1101,90 Q1112,68 1122,58"/>
+            </g>
+        </svg>
+
+        <div class="garden-ground">
+            <div class="garden-note" id="txt-footer-title">🌿 ร้านลูกปัดอบอุ่น • งานแฮนด์เมดทำด้วยใจ</div>
+            <div id="txt-footer-sub">ขอบคุณที่แวะมาชมสวนลูกปัดเล็กๆ ของเรานะคะ</div>
         </div>
-    </div>
+    </footer>
 
     <script>
         let currentLang = 'th';
@@ -621,7 +749,9 @@
                 btnLine: "แอดไลน์สั่งซื้อ (ID: @beadshop)",
                 btnIg: "ทักแชท Instagram",
                 btnFb: "ทักแชท Facebook Page",
-                btnBack2: "กลับหน้าหลัก"
+                btnBack2: "กลับหน้าหลัก",
+                footerTitle: "🌿 ร้านลูกปัดอบอุ่น • งานแฮนด์เมดทำด้วยใจ",
+                footerSub: "ขอบคุณที่แวะมาชมสวนลูกปัดเล็กๆ ของเรานะคะ"
             },
             en: {
                 logo: "🌿 Warm Beads Shop",
@@ -644,7 +774,9 @@
                 btnLine: "Order via LINE (ID: @beadshop)",
                 btnIg: "Chat on Instagram",
                 btnFb: "Chat on Facebook Page",
-                btnBack2: "Back to Home"
+                btnBack2: "Back to Home",
+                footerTitle: "🌿 Warm Beads Shop • Crafted with Care",
+                footerSub: "Thank you for visiting our little bead garden."
             },
             zh: {
                 logo: "🌿 暖意串珠小店",
@@ -667,7 +799,9 @@
                 btnLine: "添加 LINE 订购 (ID: @beadshop)",
                 btnIg: "Instagram 私信",
                 btnFb: "Facebook 主页私信",
-                btnBack2: "返回首页"
+                btnBack2: "返回首页",
+                footerTitle: "🌿 暖意串珠小店 • 用心手工制作",
+                footerSub: "感谢您来到我们的串珠小花园。"
             },
             hi: {
                 logo: "🌿 वार्म बीड्स शॉप",
@@ -690,7 +824,9 @@
                 btnLine: "LINE पर ऑर्डर करें (ID: @beadshop)",
                 btnIg: "Instagram पर चैट करें",
                 btnFb: "Facebook पेज पर चैट करें",
-                btnBack2: "होम पर वापस जाएं"
+                btnBack2: "होम पर वापस जाएं",
+                footerTitle: "🌿 वार्म बीड्स शॉप • प्यार से बना हैंडमेड",
+                footerSub: "हमारे छोटे से मोतियों के बगीचे में आने के लिए धन्यवाद।"
             }
         };
 
@@ -759,6 +895,9 @@
             document.getElementById('txt-btn-ig').innerText = t.btnIg;
             document.getElementById('txt-btn-fb').innerText = t.btnFb;
             document.getElementById('txt-btn-back2').innerText = t.btnBack2;
+
+            document.getElementById('txt-footer-title').innerText = t.footerTitle;
+            document.getElementById('txt-footer-sub').innerText = t.footerSub;
 
             renderProducts();
             if (currentProductId !== null) {
