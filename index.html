@@ -5,320 +5,534 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ร้านลูกปัดแฮนด์เมด (Beads Shop)</title>
     <style>
-        /* ตั้งค่าสีและฟอนต์พื้นฐาน */
+        /* โทนสีหลัก: เขียวมะกอกหม่น + น้ำตาลอบอุ่น + ดำถ่าน บนพื้นครีม */
+        :root {
+            --bg-cream: #f4f1ea;
+            --surface: #fbf9f5;
+            --ink: #22211f;
+            --muted: #665e55;
+            --green-olive: #5f6f5b;
+            --green-deep: #3f4d3d;
+            --brown-warm: #8c6d53;
+            --brown-soft: #dfd5c7;
+            --border: #e3dbd0;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
         body {
-            background-color: #fdf6f9; /* สีชมพูอ่อนพาสเทล */
-            color: #4a4a4a;
+            background-color: var(--bg-cream);
+            color: var(--ink);
+            line-height: 1.5;
         }
 
-        /* 1. แถบเมนูด้านบน (Navbar) */
+        /* 1. แถบเมนูด้านบน (จัดให้เป็นระเบียบทั้งจอใหญ่และมือถือ) */
         header {
-            background-color: #ff85a2;
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: var(--green-deep);
+            color: var(--surface);
+            padding: 12px 20px;
             position: sticky;
             top: 0;
             z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 2px 10px rgba(34, 33, 31, 0.12);
         }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
         .logo {
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 19px;
+            font-weight: 700;
             cursor: pointer;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
         }
+
         .nav-group {
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        nav button {
-            background: white;
-            color: #ff85a2;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        nav button:hover {
-            background: #ffe0e9;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
-        /* ปุ่มเลือกภาษา */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav button {
+            background: rgba(251, 249, 245, 0.14);
+            color: var(--surface);
+            border: 1px solid rgba(251, 249, 245, 0.28);
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s ease;
+        }
+
+        nav button:hover,
+        nav button.active-nav {
+            background: var(--brown-warm);
+            border-color: var(--brown-warm);
+            color: #fff;
+        }
+
         .lang-selector {
-            background: #ff5c8a;
-            color: white;
-            border: 2px solid white;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-weight: bold;
+            background-color: var(--ink);
+            color: var(--surface);
+            border: 1px solid rgba(251, 249, 245, 0.3);
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
             outline: none;
-        }
-        .lang-selector option {
-            background: white;
-            color: #4a4a4a;
+            white-space: nowrap;
         }
 
-        /* จัดการการสลับหน้า (ซ่อน/แสดง) */
+        /* การสลับหน้า */
         .page {
             display: none;
             max-width: 1100px;
-            margin: 20px auto;
-            padding: 0 20px;
-            animation: fadeIn 0.3s;
+            margin: 18px auto 36px;
+            padding: 0 16px;
+            animation: fadeIn 0.25s ease;
         }
+
         .page.active {
             display: block;
         }
+
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* 2. แบนเนอร์ตรงกลาง (รูปสินค้าเด่น) */
+        /* 2. แบนเนอร์ตรงกลาง */
         .hero-banner {
             width: 100%;
-            height: 350px;
-            background-color: #ffd1dc;
-            border-radius: 15px;
+            height: 340px;
+            background-color: var(--brown-soft);
+            border-radius: 18px;
             overflow: hidden;
             position: relative;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(34, 33, 31, 0.08);
         }
+
         .hero-banner img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
+
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(24, 23, 21, 0.78) 0%, rgba(24, 23, 21, 0.15) 60%, transparent 100%);
+            pointer-events: none;
+        }
+
         .hero-text {
             position: absolute;
-            bottom: 20px;
             left: 20px;
             right: 20px;
-            max-width: fit-content;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 15px 25px;
-            border-radius: 10px;
+            bottom: 18px;
+            z-index: 2;
+            max-width: 560px;
+            background: rgba(34, 33, 31, 0.78);
+            backdrop-filter: blur(6px);
+            color: var(--surface);
+            padding: 14px 18px;
+            border-radius: 14px;
+            border-left: 4px solid var(--brown-warm);
         }
 
-        /* 3. ตารางช่องสินค้า (Product Grid) */
+        .hero-text h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hero-text p {
+            font-size: 13.5px;
+            color: #e9e2d8;
+        }
+
+        /* 3. ตารางสินค้า */
         .section-title {
             text-align: center;
-            margin-bottom: 20px;
-            color: #d64d72;
-        }
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 20px;
-        }
-        .product-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
-            cursor: pointer;
-            text-align: center;
-            padding-bottom: 15px;
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 15px rgba(255, 133, 162, 0.3);
-        }
-        .product-card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            background-color: #eee;
-        }
-        .product-card h3 {
-            margin: 12px 10px 5px;
-            font-size: 18px;
-        }
-        .product-card .price {
-            color: #ff5c8a;
-            font-weight: bold;
-            font-size: 16px;
-        }
-        .btn-view {
-            margin-top: 10px;
-            background-color: #ff85a2;
-            color: white;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 15px;
-            cursor: pointer;
+            margin-bottom: 18px;
+            color: var(--green-deep);
+            font-size: 21px;
+            font-weight: 700;
         }
 
-        /* 4. หน้ารายละเอียดสินค้า (หน้าที่ 2) */
-        .detail-container {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(34, 33, 31, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
             display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            flex-direction: column;
+            text-align: center;
         }
-        .detail-image {
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(63, 77, 61, 0.14);
+        }
+
+        .product-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background-color: var(--brown-soft);
+            display: block;
+        }
+
+        .product-card-body {
+            padding: 12px 12px 16px;
+            display: flex;
+            flex-direction: column;
             flex: 1;
-            min-width: 300px;
+            justify-content: space-between;
+            gap: 8px;
         }
+
+        .product-card h3 {
+            font-size: 15.5px;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .product-card .price {
+            color: var(--brown-warm);
+            font-weight: 700;
+            font-size: 14.5px;
+        }
+
+        .btn-view {
+            background-color: var(--green-olive);
+            color: var(--surface);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s ease;
+        }
+
+        .btn-view:hover {
+            background-color: var(--green-deep);
+        }
+
+        /* 4. หน้ารายละเอียดสินค้า */
+        .detail-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            box-shadow: 0 8px 24px rgba(34, 33, 31, 0.06);
+        }
+
         .detail-image img {
             width: 100%;
-            border-radius: 10px;
-            max-height: 400px;
+            aspect-ratio: 1 / 1;
+            border-radius: 14px;
             object-fit: cover;
+            display: block;
+            background-color: var(--brown-soft);
         }
+
         .detail-info {
-            flex: 1;
-            min-width: 300px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 18px;
         }
+
         .detail-info h2 {
-            color: #d64d72;
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-        .detail-price {
+            color: var(--green-deep);
             font-size: 24px;
-            color: #ff5c8a;
-            font-weight: bold;
-            margin-bottom: 20px;
+            margin-bottom: 6px;
         }
+
+        .detail-price {
+            font-size: 20px;
+            color: var(--brown-warm);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
         .specs-box {
-            background: #fdf6f9;
+            background: var(--bg-cream);
+            border: 1px solid var(--border);
             padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            line-height: 1.8;
+            border-radius: 12px;
+            line-height: 1.85;
+            font-size: 14.5px;
         }
+
         .btn-buy {
-            background-color: #28a745;
-            color: white;
+            background-color: var(--green-deep);
+            color: var(--surface);
             border: none;
-            padding: 15px;
-            font-size: 18px;
-            border-radius: 10px;
+            padding: 14px;
+            font-size: 15.5px;
+            border-radius: 12px;
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 700;
             width: 100%;
             margin-bottom: 10px;
+            transition: 0.2s ease;
         }
+
         .btn-buy:hover {
-            background-color: #218838;
+            background-color: var(--ink);
         }
+
         .btn-back {
-            background-color: #6c757d;
-            color: white;
+            background-color: var(--brown-soft);
+            color: var(--ink);
             border: none;
-            padding: 10px;
-            border-radius: 10px;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 12px;
             cursor: pointer;
             width: 100%;
         }
 
-        /* 5. หน้าติดต่อเรา (Contact Page) */
+        /* 5. หน้าติดต่อเรา */
         .contact-box {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 32px 24px;
+            border-radius: 18px;
             text-align: center;
-            max-width: 600px;
-            margin: 40px auto;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            max-width: 560px;
+            margin: 16px auto;
+            box-shadow: 0 8px 24px rgba(34, 33, 31, 0.06);
         }
+
         .contact-box img {
-            width: 120px;
-            height: 120px;
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
             object-fit: cover;
-            margin-bottom: 15px;
-            border: 4px solid #ff85a2;
+            margin-bottom: 14px;
+            border: 3px solid var(--green-olive);
         }
+
+        .contact-box h2 {
+            color: var(--green-deep);
+        }
+
         .contact-links {
             margin-top: 20px;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
+
         .contact-links a {
             text-decoration: none;
-            padding: 12px;
-            border-radius: 8px;
-            color: white;
-            font-weight: bold;
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: var(--surface);
+            font-weight: 700;
+            font-size: 14.5px;
         }
-        .line-btn { background-color: #00B900; }
-        .ig-btn { background-color: #E1306C; }
-        .fb-btn { background-color: #1877F2; }
 
+        .line-btn { background-color: #4f6d52; }
+        .ig-btn { background-color: #8c6d53; }
+        .fb-btn { background-color: #2b2927; }
+
+        /* ปรับแต่งพิเศษสำหรับหน้าจอโทรศัพท์ */
+        @media (max-width: 640px) {
+            header {
+                padding: 10px 12px;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .nav-group {
+                width: 100%;
+                justify-content: space-between;
+                gap: 6px;
+            }
+
+            nav {
+                flex: 1;
+                gap: 6px;
+            }
+
+            nav button {
+                flex: 1;
+                padding: 7px 8px;
+                font-size: 12px;
+            }
+
+            .lang-selector {
+                padding: 7px 8px;
+                font-size: 12px;
+            }
+
+            .page {
+                margin: 12px auto 28px;
+                padding: 0 12px;
+            }
+
+            .hero-banner {
+                height: 220px;
+                border-radius: 14px;
+                margin-bottom: 18px;
+            }
+
+            .hero-text {
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                padding: 11px 13px;
+                border-radius: 12px;
+            }
+
+            .hero-text h2 {
+                font-size: 15.5px;
+            }
+
+            .hero-text p {
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 18px;
+                margin-bottom: 14px;
+            }
+
+            /* มือถือแสดง 2 คอลัมน์กำลังดี ไม่ยืดยาว */
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .product-card {
+                border-radius: 12px;
+            }
+
+            .product-card-body {
+                padding: 10px 9px 12px;
+                gap: 6px;
+            }
+
+            .product-card h3 {
+                font-size: 13.5px;
+            }
+
+            .product-card .price {
+                font-size: 13px;
+            }
+
+            .btn-view {
+                padding: 7px 10px;
+                font-size: 12px;
+            }
+
+            .detail-container {
+                padding: 16px;
+                gap: 16px;
+                border-radius: 14px;
+            }
+
+            .detail-info h2 {
+                font-size: 20px;
+            }
+
+            .detail-price {
+                font-size: 17.5px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <!-- แถบเมนูด้านบน -->
     <header>
-        <div class="logo" onclick="showPage('home-page')" id="txt-logo">🌸 ร้านลูกปัดน่ารัก</div>
-        
-        <div class="nav-group">
-            <nav>
-                <button onclick="showPage('home-page')" id="txt-nav-home">หน้าแรก</button>
-                <button onclick="showPage('contact-page')" id="txt-nav-contact">ติดต่อเรา / สั่งซื้อ</button>
-            </nav>
+        <div class="header-inner">
+            <div class="logo" onclick="showPage('home-page')" id="txt-logo">🌿 ร้านลูกปัดอบอุ่น</div>
 
-            <!-- ปุ่มเลือก 4 ภาษา (ไทย, อังกฤษ, จีน, อินเดีย/ฮินดี) -->
-            <select class="lang-selector" id="lang-select" onchange="changeLanguage(this.value)">
-                <option value="th">🇹🇭 ไทย</option>
-                <option value="en">🇬🇧 English</option>
-                <option value="zh">🇨🇳 中文 (จีน)</option>
-                <option value="hi">🇮🇳 हिन्दी (อินเดีย)</option>
-            </select>
+            <div class="nav-group">
+                <nav>
+                    <button onclick="showPage('home-page')" id="txt-nav-home" class="active-nav">หน้าแรก</button>
+                    <button onclick="showPage('contact-page')" id="txt-nav-contact">ติดต่อเรา</button>
+                </nav>
+
+                <select class="lang-selector" id="lang-select" onchange="changeLanguage(this.value)">
+                    <option value="th">🇹🇭 ไทย</option>
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="zh">🇨🇳 中文</option>
+                    <option value="hi">🇮🇳 हिन्दी</option>
+                </select>
+            </div>
         </div>
     </header>
 
-    <!-- ========================================== -->
-    <!-- หน้าแรก (Home Page) -->
-    <!-- ========================================== -->
+    <!-- หน้าแรก -->
     <div id="home-page" class="page active">
-        
-        <!-- ช่องตรงกลางเป็นรูปสินค้าเด่น (Banner) -->
         <div class="hero-banner">
-            <!-- 🔴 จุดใส่รูปที่ 1: รูปแบนเนอร์ใหญ่ตรงกลาง เปลี่ยนลิงก์ใน src="..." -->
+            <!-- 🔴 จุดใส่รูปที่ 1: แบนเนอร์ใหญ่ตรงกลาง -->
             <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=80" alt="แบนเนอร์ร้านลูกปัด">
             <div class="hero-text">
                 <h2 id="txt-hero-title">สร้อยข้อมือ & แหวนลูกปัดแฮนด์เมด</h2>
-                <p id="txt-hero-sub">งานทำมือทุกชิ้น ออกแบบสีได้ตามใจชอบ ✨</p>
+                <p id="txt-hero-sub">งานทำมือทุกชิ้น โทนอบอุ่น เลือกสีได้ตามใจชอบ</p>
             </div>
         </div>
 
-        <h2 class="section-title" id="txt-section-title">✨ สินค้าทั้งหมดของเรา ✨</h2>
-        
-        <!-- ช่องรายการสินค้า -->
+        <h2 class="section-title" id="txt-section-title">สินค้าทั้งหมดของเรา</h2>
         <div class="product-grid" id="product-list"></div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- หน้าที่ 2: หน้ารายละเอียดสินค้า (Product Detail) -->
-    <!-- ========================================== -->
+    <!-- หน้าที่ 2: รายละเอียดสินค้า -->
     <div id="detail-page" class="page">
         <div class="detail-container">
             <div class="detail-image">
@@ -328,202 +542,192 @@
                 <div>
                     <h2 id="detail-name">ชื่อสินค้า</h2>
                     <div class="detail-price" id="detail-price">ราคา 0 บาท</div>
-                    
+
                     <div class="specs-box">
-                        <p><strong id="txt-label-stock">📦 จำนวนสินค้าคงเหลือ:</strong> <span id="detail-stock">0</span> <span id="txt-unit-piece">ชิ้น</span></p>
-                        <p><strong id="txt-label-size">📏 ขนาด (กว้าง x ยาว x สูง):</strong> <span id="detail-size">-</span></p>
-                        <p><strong id="txt-label-desc">📝 รายละเอียด:</strong> <span id="detail-desc">-</span></p>
+                        <p><strong id="txt-label-stock">จำนวนสินค้าคงเหลือ:</strong> <span id="detail-stock">0</span> <span id="txt-unit-piece">ชิ้น</span></p>
+                        <p><strong id="txt-label-size">ขนาด (กว้าง x ยาว x สูง):</strong> <span id="detail-size">-</span></p>
+                        <p><strong id="txt-label-desc">รายละเอียด:</strong> <span id="detail-desc">-</span></p>
                     </div>
                 </div>
 
                 <div>
-                    <button class="btn-buy" id="txt-btn-buy" onclick="showPage('contact-page')">🛒 สนใจสั่งซื้อ / ติดต่อแม่ค้า</button>
-                    <button class="btn-back" id="txt-btn-back1" onclick="showPage('home-page')">⬅ กลับไปหน้าเลือกสินค้า</button>
+                    <button class="btn-buy" id="txt-btn-buy" onclick="showPage('contact-page')">สนใจสั่งซื้อ / ติดต่อแม่ค้า</button>
+                    <button class="btn-back" id="txt-btn-back1" onclick="showPage('home-page')">กลับไปหน้าเลือกสินค้า</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- หน้าติดต่อเรา (Contact Page) -->
-    <!-- ========================================== -->
+    <!-- หน้าติดต่อเรา -->
     <div id="contact-page" class="page">
         <div class="contact-box">
-            <!-- 🔴 จุดใส่รูปที่ 2: รูปโปรไฟล์แม่ค้า/โลโก้ร้าน เปลี่ยนลิงก์ใน src="..." -->
+            <!-- 🔴 จุดใส่รูปที่ 2: รูปโปรไฟล์แม่ค้า/โลโก้ร้าน -->
             <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" alt="รูปเจ้าของร้าน">
-            
             <h2 id="txt-contact-title">ติดต่อสั่งซื้อสินค้า</h2>
-            <p id="txt-contact-sub" style="margin-top: 10px; color: #666;">แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลยค่ะ!</p>
-            <p style="margin-top: 5px;"><strong id="txt-contact-tel">โทร:</strong> 089-123-4567 (คุณเอ)</p>
+            <p id="txt-contact-sub" style="margin-top: 8px; color: var(--muted);">แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลย</p>
+            <p style="margin-top: 6px;"><strong id="txt-contact-tel">โทร:</strong> 089-123-4567 (คุณเอ)</p>
 
             <div class="contact-links">
                 <!-- 🔴 แก้ไขลิงก์ช่องทางติดต่อของตัวเองตรง href="..." -->
-                <a href="https://line.me" target="_blank" class="line-btn" id="txt-btn-line">💬 แอดไลน์สั่งซื้อ (ID: @beadshop)</a>
-                <a href="https://instagram.com" target="_blank" class="ig-btn" id="txt-btn-ig">📸 ทักแชท Instagram</a>
-                <a href="https://facebook.com" target="_blank" class="fb-btn" id="txt-btn-fb">📘 ทักแชท Facebook Page</a>
+                <a href="https://line.me" target="_blank" class="line-btn" id="txt-btn-line">แอดไลน์สั่งซื้อ (ID: @beadshop)</a>
+                <a href="https://instagram.com" target="_blank" class="ig-btn" id="txt-btn-ig">ทักแชท Instagram</a>
+                <a href="https://facebook.com" target="_blank" class="fb-btn" id="txt-btn-fb">ทักแชท Facebook Page</a>
             </div>
-            
-            <button class="btn-back" id="txt-btn-back2" style="margin-top: 20px;" onclick="showPage('home-page')">⬅ กลับหน้าหลัก</button>
+
+            <button class="btn-back" id="txt-btn-back2" style="margin-top: 18px;" onclick="showPage('home-page')">กลับหน้าหลัก</button>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- ส่วนจัดการภาษาและข้อมูลสินค้า (JavaScript) -->
-    <!-- ========================================== -->
     <script>
-        let currentLang = 'th'; // ภาษาเริ่มต้น
-        let currentProductId = null; // เก็บ ID สินค้าที่กำลังเปิดดูอยู่
+        let currentLang = 'th';
+        let currentProductId = null;
 
-        // 1. คลังคำแปลข้อความบนหน้าเว็บทั้ง 4 ภาษา
         const uiTranslations = {
             th: {
-                logo: "🌸 ร้านลูกปัดน่ารัก",
+                logo: "🌿 ร้านลูกปัดอบอุ่น",
                 navHome: "หน้าแรก",
-                navContact: "ติดต่อเรา / สั่งซื้อ",
+                navContact: "ติดต่อเรา",
                 heroTitle: "สร้อยข้อมือ & แหวนลูกปัดแฮนด์เมด",
-                heroSub: "งานทำมือทุกชิ้น ออกแบบสีได้ตามใจชอบ ✨",
-                sectionTitle: "✨ สินค้าทั้งหมดของเรา ✨",
+                heroSub: "งานทำมือทุกชิ้น โทนอบอุ่น เลือกสีได้ตามใจชอบ",
+                sectionTitle: "สินค้าทั้งหมดของเรา",
                 btnView: "ดูรายละเอียด",
                 pricePrefix: "ราคา ",
-                labelStock: "📦 จำนวนสินค้าคงเหลือ:",
+                labelStock: "จำนวนสินค้าคงเหลือ:",
                 unitPiece: "ชิ้น",
-                labelSize: "📏 ขนาด (กว้าง x ยาว x สูง):",
-                labelDesc: "📝 รายละเอียด:",
-                btnBuy: "🛒 สนใจสั่งซื้อ / ติดต่อแม่ค้า",
-                btnBack1: "⬅ กลับไปหน้าเลือกสินค้า",
+                labelSize: "ขนาด (กว้าง x ยาว x สูง):",
+                labelDesc: "รายละเอียด:",
+                btnBuy: "สนใจสั่งซื้อ / ติดต่อแม่ค้า",
+                btnBack1: "กลับไปหน้าเลือกสินค้า",
                 contactTitle: "ติดต่อสั่งซื้อสินค้า",
-                contactSub: "แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลยค่ะ!",
+                contactSub: "แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลย",
                 contactTel: "โทร:",
-                btnLine: "💬 แอดไลน์สั่งซื้อ (ID: @beadshop)",
-                btnIg: "📸 ทักแชท Instagram",
-                btnFb: "📘 ทักแชท Facebook Page",
-                btnBack2: "⬅ กลับหน้าหลัก"
+                btnLine: "แอดไลน์สั่งซื้อ (ID: @beadshop)",
+                btnIg: "ทักแชท Instagram",
+                btnFb: "ทักแชท Facebook Page",
+                btnBack2: "กลับหน้าหลัก"
             },
             en: {
-                logo: "🌸 Cute Beads Shop",
+                logo: "🌿 Warm Beads Shop",
                 navHome: "Home",
-                navContact: "Contact / Order",
+                navContact: "Contact",
                 heroTitle: "Handmade Beaded Bracelets & Rings",
-                heroSub: "100% Handmade. Custom colors available ✨",
-                sectionTitle: "✨ Our Products ✨",
+                heroSub: "Earth-toned handmade pieces with custom colors.",
+                sectionTitle: "Our Products",
                 btnView: "View Details",
                 pricePrefix: "Price: ",
-                labelStock: "📦 In Stock:",
+                labelStock: "In Stock:",
                 unitPiece: "pcs",
-                labelSize: "📏 Size (W x L x H):",
-                labelDesc: "📝 Description:",
-                btnBuy: "🛒 Order Now / Contact Seller",
-                btnBack1: "⬅ Back to Products",
+                labelSize: "Size (W x L x H):",
+                labelDesc: "Description:",
+                btnBuy: "Order Now / Contact Seller",
+                btnBack1: "Back to Products",
                 contactTitle: "Contact to Order",
-                contactSub: "Take a screenshot of the item you want and chat with us!",
+                contactSub: "Take a screenshot of the item you want and chat with us.",
                 contactTel: "Tel:",
-                btnLine: "💬 Order via LINE (ID: @beadshop)",
-                btnIg: "📸 Chat on Instagram",
-                btnFb: "📘 Chat on Facebook Page",
-                btnBack2: "⬅ Back to Home"
+                btnLine: "Order via LINE (ID: @beadshop)",
+                btnIg: "Chat on Instagram",
+                btnFb: "Chat on Facebook Page",
+                btnBack2: "Back to Home"
             },
             zh: {
-                logo: "🌸 可爱串珠小店",
+                logo: "🌿 暖意串珠小店",
                 navHome: "首页",
-                navContact: "联系我们 / 订购",
+                navContact: "联系我们",
                 heroTitle: "手工串珠手链和戒指",
-                heroSub: "纯手工制作，可根据喜好定制颜色 ✨",
-                sectionTitle: "✨ 所有商品 ✨",
+                heroSub: "温暖自然色调，纯手工制作，支持选色。",
+                sectionTitle: "所有商品",
                 btnView: "查看详情",
                 pricePrefix: "价格: ",
-                labelStock: "📦 库存数量:",
+                labelStock: "库存数量:",
                 unitPiece: "件",
-                labelSize: "📏 尺寸 (宽 x 长 x 高):",
-                labelDesc: "📝 商品详情:",
-                btnBuy: "🛒 立即订购 / 联系卖家",
-                btnBack1: "⬅ 返回商品列表",
+                labelSize: "尺寸 (宽 x 长 x 高):",
+                labelDesc: "商品详情:",
+                btnBuy: "立即订购 / 联系卖家",
+                btnBack1: "返回商品列表",
                 contactTitle: "联系订购商品",
-                contactSub: "请截图您喜欢的商品并私信联系我们！",
+                contactSub: "请截图您喜欢的商品并私信联系我们。",
                 contactTel: "电话:",
-                btnLine: "💬 添加 LINE 订购 (ID: @beadshop)",
-                btnIg: "📸 Instagram 私信",
-                btnFb: "📘 Facebook 主页私信",
-                btnBack2: "⬅ 返回首页"
+                btnLine: "添加 LINE 订购 (ID: @beadshop)",
+                btnIg: "Instagram 私信",
+                btnFb: "Facebook 主页私信",
+                btnBack2: "返回首页"
             },
             hi: {
-                logo: "🌸 क्यूट बीड्स शॉप",
+                logo: "🌿 वार्म बीड्स शॉप",
                 navHome: "होम",
-                navContact: "संपर्क करें / ऑर्डर",
+                navContact: "संपर्क",
                 heroTitle: "हैंडमेड मोतियों के ब्रेसलेट और अंगूठियां",
-                heroSub: "हर पीस हाथ से बना है, अपनी पसंद के रंग चुनें ✨",
-                sectionTitle: "✨ हमारे सभी उत्पाद ✨",
+                heroSub: "सॉफ्ट अर्थ टोन में हाथ से बने पीस, मनचाहे रंग चुनें।",
+                sectionTitle: "हमारे सभी उत्पाद",
                 btnView: "विवरण देखें",
                 pricePrefix: "कीमत: ",
-                labelStock: "📦 उपलब्ध स्टॉक:",
+                labelStock: "उपलब्ध स्टॉक:",
                 unitPiece: "पीस",
-                labelSize: "📏 आकार (चौड़ाई x लंबाई x ऊंचाई):",
-                labelDesc: "📝 विवरण:",
-                btnBuy: "🛒 ऑर्डर करें / विक्रेता से संपर्क करें",
-                btnBack1: "⬅ उत्पादों पर वापस जाएं",
+                labelSize: "आकार (चौड़ाई x लंबाई x ऊंचाई):",
+                labelDesc: "विवरण:",
+                btnBuy: "ऑर्डर करें / विक्रेता से संपर्क करें",
+                btnBack1: "उत्पादों पर वापस जाएं",
                 contactTitle: "ऑर्डर करने के लिए संपर्क करें",
-                contactSub: "अपनी पसंद के उत्पाद का स्क्रीनशॉट लें और हमें मैसेज करें!",
+                contactSub: "अपनी पसंद के उत्पाद का स्क्रीनशॉट लें और हमें मैसेज करें।",
                 contactTel: "फ़ोन:",
-                btnLine: "💬 LINE पर ऑर्डर करें (ID: @beadshop)",
-                btnIg: "📸 Instagram पर चैट करें",
-                btnFb: "📘 Facebook पेज पर चैट करें",
-                btnBack2: "⬅ होम पर वापस जाएं"
+                btnLine: "LINE पर ऑर्डर करें (ID: @beadshop)",
+                btnIg: "Instagram पर चैट करें",
+                btnFb: "Facebook पेज पर चैट करें",
+                btnBack2: "होम पर वापस जाएं"
             }
         };
 
-        // 2. ข้อมูลสินค้า (รองรับทั้ง 4 ภาษา)
-        // 🔴 จุดใส่รูปที่ 3: เปลี่ยนรูปและรายละเอียดสินค้าตรงนี้ได้เลย
+        // 🔴 จุดใส่รูปที่ 3: เปลี่ยนรูปและรายละเอียดสินค้าตรงนี้
         const products = [
             {
                 id: 1,
                 stock: 15,
                 image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=500&q=80",
-                th: { name: "สร้อยข้อมือลูกปัดดอกเดซี่", price: "89 บาท", size: "กว้าง 0.5 ซม. x ยาว 16 ซม. x สูง 0.5 ซม.", desc: "ร้อยด้วยเอ็นยืดอย่างดี ลูกปัดสีพาสเทลสดใส ใส่แล้วขับผิว" },
-                en: { name: "Daisy Beaded Bracelet", price: "89 THB ($2.5)", size: "W 0.5 cm x L 16 cm x H 0.5 cm", desc: "Strong elastic cord with bright pastel beads." },
-                zh: { name: "雏菊串珠手链", price: "89 泰铢", size: "宽 0.5 厘米 x 长 16 厘米 x 高 0.5 厘米", desc: "采用优质弹力线制作，清新马卡龙色系，非常显白。" },
-                hi: { name: "डेज़ी मोतियों का ब्रेसलेट", price: "89 THB", size: "चौड़ाई 0.5 सेमी x लंबाई 16 सेमी x ऊंचाई 0.5 सेमी", desc: "मजबूत इलास्टिक धागे और पेस्टल मोतियों से बना सुंदर ब्रेसलेट।" }
+                th: { name: "สร้อยข้อมือลูกปัดดอกเดซี่", price: "89 บาท", size: "กว้าง 0.5 x ยาว 16 x สูง 0.5 ซม.", desc: "ร้อยด้วยเอ็นยืดอย่างดี โทนอบอุ่น ใส่ง่ายทุกวัน" },
+                en: { name: "Daisy Beaded Bracelet", price: "89 THB", size: "0.5 x 16 x 0.5 cm", desc: "Strong elastic cord with warm-toned beads." },
+                zh: { name: "雏菊串珠手链", price: "89 泰铢", size: "0.5 x 16 x 0.5 厘米", desc: "优质弹力线穿制，温柔百搭。" },
+                hi: { name: "डेज़ी मोतियों का ब्रेसलेट", price: "89 THB", size: "0.5 x 16 x 0.5 सेमी", desc: "मजबूत इलास्टिक धागे से बना सुंदर ब्रेसलेट।" }
             },
             {
                 id: 2,
                 stock: 30,
                 image: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=500&q=80",
-                th: { name: "แหวนลูกปัดเชอร์รี่น่ารัก", price: "35 บาท", size: "กว้าง 0.3 ซม. x ยาว 5.5 ซม. x สูง 0.4 ซม.", desc: "แหวนลูกปัดเม็ดทราย จี้รูปเชอร์รี่ สั่งทำตามขนาดนิ้วได้" },
-                en: { name: "Cute Cherry Beaded Ring", price: "35 THB ($1)", size: "W 0.3 cm x L 5.5 cm x H 0.4 cm", desc: "Seed bead ring with cherry charm. Custom ring sizes available." },
-                zh: { name: "可爱樱桃串珠戒指", price: "35 泰铢", size: "宽 0.3 厘米 x 长 5.5 厘米 x 高 0.4 厘米", desc: "米珠戒指配樱桃吊坠，可根据手指尺寸定制。" },
-                hi: { name: "प्यारी चेरी मोतियों की अंगूठी", price: "35 THB", size: "चौड़ाई 0.3 सेमी x लंबाई 5.5 सेमी x ऊंचाई 0.4 सेमी", desc: "चेरी चार्म के साथ सुंदर मोतियों की अंगूठी, कस्टम साइज उपलब्ध।" }
+                th: { name: "แหวนลูกปัดเชอร์รี่", price: "35 บาท", size: "กว้าง 0.3 x ยาว 5.5 x สูง 0.4 ซม.", desc: "แหวนลูกปัดเม็ดทราย สั่งทำตามขนาดนิ้วได้" },
+                en: { name: "Cherry Beaded Ring", price: "35 THB", size: "0.3 x 5.5 x 0.4 cm", desc: "Seed bead ring with custom sizing." },
+                zh: { name: "樱桃串珠戒指", price: "35 泰铢", size: "0.3 x 5.5 x 0.4 厘米", desc: "米珠戒指，支持按指围定制。" },
+                hi: { name: "चेरी मोतियों की अंगूठी", price: "35 THB", size: "0.3 x 5.5 x 0.4 सेमी", desc: "कस्टम साइज में उपलब्ध सुंदर अंगूठी।" }
             },
             {
                 id: 3,
                 stock: 8,
                 image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=500&q=80",
-                th: { name: "สายคล้องแมสก์ลูกปัดมุก", price: "120 บาท", size: "กว้าง 0.8 ซม. x ยาว 60 ซม. x สูง 0.8 ซม.", desc: "ลูกปัดมุกสลับเม็ดทอง ตะขอแข็งแรง ไม่ลอกไม่ดำ" },
-                en: { name: "Pearl & Gold Mask Strap", price: "120 THB ($3.5)", size: "W 0.8 cm x L 60 cm x H 0.8 cm", desc: "Faux pearls with gold beads, durable non-tarnish clasps." },
-                zh: { name: "珍珠串珠口罩挂绳", price: "120 泰铢", size: "宽 0.8 厘米 x 长 60 厘米 x 高 0.8 厘米", desc: "珍珠搭配金色小珠，挂钩结实耐用，不易褪色。" },
-                hi: { name: "मोती और गोल्ड मास्क स्ट्रैप", price: "120 THB", size: "चौड़ाई 0.8 सेमी x लंबाई 60 सेमी x ऊंचाई 0.8 सेमी", desc: "सुनहरे मोतियों के साथ सुंदर पर्ल स्ट्रैप, मजबूत हुक के साथ।" }
+                th: { name: "สายคล้องแมสก์ลูกปัดมุก", price: "120 บาท", size: "กว้าง 0.8 x ยาว 60 x สูง 0.8 ซม.", desc: "ลูกปัดมุกสลับเม็ดทอง ตะขอแข็งแรง" },
+                en: { name: "Pearl & Gold Mask Strap", price: "120 THB", size: "0.8 x 60 x 0.8 cm", desc: "Faux pearls with gold accents and sturdy clasps." },
+                zh: { name: "珍珠串珠挂绳", price: "120 泰铢", size: "0.8 x 60 x 0.8 厘米", desc: "珍珠搭配金色小珠，挂钩结实。" },
+                hi: { name: "मोती और गोल्ड मास्क स्ट्रैप", price: "120 THB", size: "0.8 x 60 x 0.8 सेमी", desc: "मजबूत हुक के साथ क्लासिक स्ट्रैप।" }
             },
             {
                 id: 4,
                 stock: 5,
                 image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80",
-                th: { name: "สร้อยคอลูกปัดวินเทจ", price: "159 บาท", size: "กว้าง 0.6 ซม. x ยาว 40 ซม. x สูง 0.6 ซม.", desc: "สไตล์ Y2K มีโซ่ปรับระดับความยาวด้านหลัง 5 ซม." },
-                en: { name: "Vintage Y2K Beaded Necklace", price: "159 THB ($4.5)", size: "W 0.6 cm x L 40 cm x H 0.6 cm", desc: "Y2K style with a 5 cm adjustable extension chain." },
-                zh: { name: "复古 Y2K 串珠项链", price: "159 泰铢", size: "宽 0.6 厘米 x 长 40 厘米 x 高 0.6 厘米", desc: "Y2K 复古风格，配有 5 厘米延长链可调节长度。" },
-                hi: { name: "विंटेज Y2K मोतियों का नेकलेस", price: "159 THB", size: "चौड़ाई 0.6 सेमी x लंबाई 40 सेमी x ऊंचाई 0.6 सेमी", desc: "Y2K स्टाइल नेकलेस, पीछे 5 सेमी एडजस्टेबल चेन के साथ।" }
+                th: { name: "สร้อยคอลูกปัดวินเทจ", price: "159 บาท", size: "กว้าง 0.6 x ยาว 40 x สูง 0.6 ซม.", desc: "สไตล์วินเทจ มีโซ่ปรับระดับความยาว 5 ซม." },
+                en: { name: "Vintage Beaded Necklace", price: "159 THB", size: "0.6 x 40 x 0.6 cm", desc: "Vintage style with a 5 cm extension chain." },
+                zh: { name: "复古串珠项链", price: "159 泰铢", size: "0.6 x 40 x 0.6 厘米", desc: "复古款式，附 5 厘米延长链。" },
+                hi: { name: "विंटेज मोतियों का नेकलेस", price: "159 THB", size: "0.6 x 40 x 0.6 सेमी", desc: "5 सेमी एडजस्टेबल चेन के साथ विंटेज नेकलेस।" }
             }
         ];
 
-        // ฟังก์ชันเปลี่ยนภาษาทั้งเว็บ
         function changeLanguage(lang) {
             currentLang = lang;
             const t = uiTranslations[lang];
 
-            // อัปเดตข้อความเมนูและหัวข้อต่างๆ
             document.getElementById('txt-logo').innerText = t.logo;
             document.getElementById('txt-nav-home').innerText = t.navHome;
             document.getElementById('txt-nav-contact').innerText = t.navContact;
             document.getElementById('txt-hero-title').innerText = t.heroTitle;
             document.getElementById('txt-hero-sub').innerText = t.heroSub;
             document.getElementById('txt-section-title').innerText = t.sectionTitle;
-            
+
             document.getElementById('txt-label-stock').innerText = t.labelStock;
             document.getElementById('txt-unit-piece').innerText = t.unitPiece;
             document.getElementById('txt-label-size').innerText = t.labelSize;
@@ -539,19 +743,15 @@
             document.getElementById('txt-btn-fb').innerText = t.btnFb;
             document.getElementById('txt-btn-back2').innerText = t.btnBack2;
 
-            // วาดการ์ดสินค้าหน้าแรกใหม่ตามภาษาที่เลือก
             renderProducts();
-
-            // หากกำลังเปิดหน้าดูรายละเอียดสินค้าค้างไว้ ให้อัปเดตภาษานั้นด้วย
             if (currentProductId !== null) {
                 updateDetailView(currentProductId);
             }
         }
 
-        // ฟังก์ชันสร้างการ์ดสินค้าในหน้าแรก
         function renderProducts() {
             const productList = document.getElementById('product-list');
-            productList.innerHTML = ''; // ล้างของเก่าก่อนวาดใหม่
+            productList.innerHTML = '';
             const t = uiTranslations[currentLang];
 
             products.forEach(product => {
@@ -560,16 +760,19 @@
                 card.className = 'product-card';
                 card.innerHTML = `
                     <img src="${product.image}" alt="${pData.name}">
-                    <h3>${pData.name}</h3>
-                    <div class="price">${pData.price}</div>
-                    <button class="btn-view">${t.btnView}</button>
+                    <div class="product-card-body">
+                        <div>
+                            <h3>${pData.name}</h3>
+                            <div class="price">${pData.price}</div>
+                        </div>
+                        <button class="btn-view">${t.btnView}</button>
+                    </div>
                 `;
                 card.onclick = () => openProductDetail(product.id);
                 productList.appendChild(card);
             });
         }
 
-        // ฟังก์ชันอัปเดตข้อมูลในหน้าที่ 2
         function updateDetailView(id) {
             const product = products.find(p => p.id === id);
             if (product) {
@@ -585,23 +788,23 @@
             }
         }
 
-        // ฟังก์ชันเปิดหน้าที่ 2
         function openProductDetail(id) {
             currentProductId = id;
             updateDetailView(id);
             showPage('detail-page');
         }
 
-        // ฟังก์ชันสลับหน้าเว็บ
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');
             });
             document.getElementById(pageId).classList.add('active');
+
+            document.getElementById('txt-nav-home').classList.toggle('active-nav', pageId === 'home-page');
+            document.getElementById('txt-nav-contact').classList.toggle('active-nav', pageId === 'contact-page');
             window.scrollTo(0, 0);
         }
 
-        // เริ่มต้นแสดงสินค้าครั้งแรก
         renderProducts();
     </script>
 </body>
