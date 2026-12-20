@@ -12,6 +12,7 @@
             --surface-dark: #1b1a18;   /* สีดำถ่าน: กล่องข้อความและปุ่มภาษา */
             --green-deep: #263325;     /* สีเขียวเข้ม: แถบเมนูบนและปุ่มสั่งซื้อ */
             --green-olive: #546950;    /* สีเขียวมะกอก: ปุ่มดูรายละเอียด */
+            --green-meadow: #3d523a;   /* สีเขียวทุ่งหญ้าด้านล่าง */
             --brown-warm: #a37b56;     /* สีน้ำตาลไม้: ราคาสินค้าและเส้นเน้น */
             --brown-muted: #52463c;    /* สีน้ำตาลหม่น: ปุ่มย้อนกลับ */
             --text-main: #e6dfd5;      /* ตัวอักษรหลัก: สีเบจหม่น (ไม่ขาวจ้า) */
@@ -229,7 +230,6 @@
             box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
         }
 
-        /* กรอบรูปซ้อนด้านใน + หมุดเม็ดลูกปัดที่มุม */
         .image-frame {
             position: relative;
             width: 100%;
@@ -253,7 +253,6 @@
             transform: scale(1.06);
         }
 
-        /* กรอบเส้นซ้อนบางๆ ด้านในรูป */
         .image-frame::after {
             content: "";
             position: absolute;
@@ -263,7 +262,6 @@
             pointer-events: none;
         }
 
-        /* ป้ายสถานะมุมซ้ายบน และจำนวนคงเหลือมุมขวาบน */
         .badge-status {
             position: absolute;
             top: 10px;
@@ -299,7 +297,6 @@
             backdrop-filter: blur(4px);
         }
 
-        /* เส้นคั่นลายเม็ดลูกปัดระหว่างรูปกับชื่อสินค้า */
         .bead-divider {
             display: flex;
             align-items: center;
@@ -377,8 +374,9 @@
             background-color: var(--green-deep);
         }
 
-        /* 4. หน้ารายละเอียดสินค้า */
+        /* 4. หน้ารายละเอียดสินค้า + ปุ่มกากบาทมุมขวาบน */
         .detail-container {
+            position: relative;
             background: var(--surface-card);
             border: 1px solid var(--border-color);
             border-radius: 18px;
@@ -387,6 +385,36 @@
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 24px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        }
+
+        /* ปุ่มกากบาท (X) มุมขวาบน */
+        .btn-close-x {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 10;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: var(--surface-dark);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            transition: 0.2s ease;
+        }
+
+        .btn-close-x:hover {
+            background-color: var(--brown-warm);
+            border-color: var(--brown-warm);
+            color: #1b1a18;
+            transform: scale(1.06);
         }
 
         .detail-image img {
@@ -404,6 +432,7 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 18px;
+            padding-right: 28px;
         }
 
         .detail-info h2 {
@@ -661,8 +690,21 @@
 
             .detail-container {
                 padding: 16px;
+                padding-top: 48px;
                 gap: 16px;
                 border-radius: 14px;
+            }
+
+            .btn-close-x {
+                top: 10px;
+                right: 10px;
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+
+            .detail-info {
+                padding-right: 0;
             }
 
             .detail-info h2 {
@@ -725,6 +767,9 @@
         <!-- หน้าที่ 2: รายละเอียดสินค้า -->
         <div id="detail-page" class="page">
             <div class="detail-container">
+                <!-- ปุ่มกากบาทมุมขวาบน กดแล้วกลับหน้าเลือกสินค้า -->
+                <button class="btn-close-x" onclick="showPage('home-page')" title="ปิด" aria-label="Close">✕</button>
+
                 <div class="detail-image">
                     <img id="detail-img" src="" alt="รูปสินค้า">
                 </div>
@@ -752,7 +797,7 @@
         <div id="contact-page" class="page">
             <div class="contact-box">
                 <!-- 🔴 จุดใส่รูปที่ 2: รูปโปรไฟล์แม่ค้า/โลโก้ร้าน -->
-                <img src="957158063_1696135365306488_1700526401328696971_n.jpg" alt="รูปเจ้าของร้าน">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" alt="รูปเจ้าของร้าน">
                 <h2 id="txt-contact-title">ติดต่อสั่งซื้อสินค้า</h2>
                 <p id="txt-contact-sub" style="margin-top: 8px; color: var(--text-soft);">แคปหน้าจอสินค้าที่ต้องการ แล้วทักแชทหาเราได้เลย</p>
                 <p style="margin-top: 6px;"><strong id="txt-contact-tel">โทร:</strong> 089-123-4567 (คุณเอ)</p>
